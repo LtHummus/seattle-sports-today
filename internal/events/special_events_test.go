@@ -211,7 +211,7 @@ func TestGetSpecialEvents(t *testing.T) {
 			},
 			{
 				Items: []map[string]types.AttributeValue{
-					buildItem(t, specialEventRecord{Date: "2026-01-13", Slug: "bar", TeamName: "Tomorrow Team"}),
+					buildItem(t, specialEventRecord{Date: "2026-01-13", Slug: "bar", TeamName: "Tomorrow Team", EventName: "Tomorrow Special Event"}),
 				},
 			},
 		},
@@ -224,9 +224,11 @@ func TestGetSpecialEvents(t *testing.T) {
 	assert.Len(t, todayEvents, 1)
 	assert.Equal(t, "2026-01-12-foo", todayEvents[0].ID)
 	assert.Equal(t, "Today Team", todayEvents[0].TeamName)
+	assert.Empty(t, todayEvents[0].EventName)
 	assert.Len(t, tomorrowEvents, 1)
 	assert.Equal(t, "2026-01-13-bar", tomorrowEvents[0].ID)
 	assert.Equal(t, "Tomorrow Team", tomorrowEvents[0].TeamName)
+	assert.Equal(t, "Tomorrow Special Event", tomorrowEvents[0].EventName)
 
 	require.Len(t, fake.receivedInputs, 2)
 	assert.Equal(t, today.Format("2006-01-02"), fake.receivedInputs[0].ExpressionAttributeValues[":date"].(*types.AttributeValueMemberS).Value)

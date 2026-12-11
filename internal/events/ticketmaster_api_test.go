@@ -36,6 +36,11 @@ func TestTicketmasterFetcher_GetEvents(t *testing.T) {
 				assert.Len(t, events, 1)
 				returnedEvent := events[0]
 				assert.Equal(t, "vvG1HZbMO06yRa", returnedEvent.ID)
+				assert.Equal(t, "Jo Koy: Just Being Koy Tour", returnedEvent.EventName)
+				assert.Equal(t, "Climate Pledge Arena", returnedEvent.Venue)
+				assert.Equal(t, "8:00 PM", returnedEvent.LocalTime)
+				assert.Empty(t, returnedEvent.TeamName)
+				assert.Empty(t, returnedEvent.Opponent)
 				assert.Equal(t, "Jo Koy: Just Being Koy Tour is at Climate Pledge Arena. It starts at 8:00 PM", returnedEvent.RawDescription)
 				assert.Equal(t, "Jo Koy: Just Being Koy Tour is at Climate Pledge Arena", returnedEvent.ShortDescription)
 			},
@@ -43,6 +48,11 @@ func TestTicketmasterFetcher_GetEvents(t *testing.T) {
 				assert.Len(t, events, 1)
 				returnedEvent := events[0]
 				assert.Equal(t, "vvG1HZbSbGrpbV", returnedEvent.ID)
+				assert.Equal(t, "GHOST: Skeletour World Tour 2026", returnedEvent.EventName)
+				assert.Equal(t, "Climate Pledge Arena", returnedEvent.Venue)
+				assert.Equal(t, "8:00 PM", returnedEvent.LocalTime)
+				assert.Empty(t, returnedEvent.TeamName)
+				assert.Empty(t, returnedEvent.Opponent)
 				assert.Equal(t, "GHOST: Skeletour World Tour 2026 is at Climate Pledge Arena. It starts at 8:00 PM", returnedEvent.RawDescription)
 				assert.Equal(t, "GHOST: Skeletour World Tour 2026 is at Climate Pledge Arena", returnedEvent.ShortDescription)
 			},
@@ -55,6 +65,11 @@ func TestTicketmasterFetcher_GetEvents(t *testing.T) {
 				assert.Len(t, events, 1)
 
 				assert.Equal(t, "vvG1HZbURG_tsM", events[0].ID)
+				assert.Equal(t, "Battle of the Sound: Seattle Thunderbirds vs Everett Silvertips", events[0].EventName)
+				assert.Equal(t, "Climate Pledge Arena", events[0].Venue)
+				assert.Equal(t, "6:05 PM", events[0].LocalTime)
+				assert.Empty(t, events[0].TeamName)
+				assert.Empty(t, events[0].Opponent)
 				assert.Equal(t, "Battle of the Sound: Seattle Thunderbirds vs Everett Silvertips is at Climate Pledge Arena. It starts at 6:05 PM", events[0].RawDescription)
 				assert.Equal(t, "Battle of the Sound: Seattle Thunderbirds vs Everett Silvertips is at Climate Pledge Arena", events[0].ShortDescription)
 			},
@@ -62,6 +77,11 @@ func TestTicketmasterFetcher_GetEvents(t *testing.T) {
 				assert.Len(t, events, 1)
 
 				assert.Equal(t, "vvG1HZbRwIT3PJ", events[0].ID)
+				assert.Equal(t, "The Harlem Globetrotters 100 Year Tour", events[0].EventName)
+				assert.Equal(t, "Climate Pledge Arena", events[0].Venue)
+				assert.Equal(t, "3:00 PM", events[0].LocalTime)
+				assert.Empty(t, events[0].TeamName)
+				assert.Empty(t, events[0].Opponent)
 				assert.Equal(t, "The Harlem Globetrotters 100 Year Tour is at Climate Pledge Arena. It starts at 3:00 PM", events[0].RawDescription)
 				assert.Equal(t, "The Harlem Globetrotters 100 Year Tour is at Climate Pledge Arena", events[0].ShortDescription)
 			},
@@ -94,6 +114,10 @@ func TestTicketmasterFetcher_GetEvents(t *testing.T) {
 			date: time.Date(2026, time.March, 17, 0, 0, 0, 0, SeattleTimeZone),
 			checkToday: func(t *testing.T, events []*Event) {
 				assert.Len(t, events, 1)
+				assert.Equal(t, "Seattle Kraken", events[0].TeamName)
+				assert.Equal(t, "Tampa Bay Lightning", events[0].Opponent)
+				assert.Equal(t, "Climate Pledge Arena", events[0].Venue)
+				assert.Empty(t, events[0].EventName)
 			},
 			checkTomorrow: func(t *testing.T, events []*Event) {
 				assert.Empty(t, events)

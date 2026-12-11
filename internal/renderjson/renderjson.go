@@ -20,6 +20,9 @@ func renderEventSlice(x []*events.Event) []map[string]any {
 		if curr.TeamName != "" {
 			e["team_name"] = curr.TeamName
 		}
+		if curr.EventName != "" {
+			e["event_name"] = curr.EventName
+		}
 		if curr.Opponent != "" {
 			e["opponent"] = curr.Opponent
 		}
