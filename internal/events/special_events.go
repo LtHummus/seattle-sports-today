@@ -37,6 +37,7 @@ type specialEventRecord struct {
 	Date             string `dynamodbav:"date"`
 	Slug             string `dynamodbav:"slug"`
 	TeamName         string `dynamodbav:"team_name"`
+	EventName        string `dynamodbav:"event_name"`
 	Venue            string `dynamodbav:"venue"`
 	LocalTime        string `dynamodbav:"local_time"`
 	Opponent         string `dynamodbav:"opponent"`
@@ -80,6 +81,7 @@ func specialEventsForDate(ctx context.Context, t time.Time) ([]*Event, error) {
 			events = append(events, &Event{
 				ID:               fmt.Sprintf("%s-%s", curr.Date, curr.Slug),
 				TeamName:         curr.TeamName,
+				EventName:        curr.EventName,
 				Venue:            curr.Venue,
 				LocalTime:        curr.LocalTime,
 				Opponent:         curr.Opponent,

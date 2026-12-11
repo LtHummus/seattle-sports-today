@@ -54,6 +54,7 @@ type EventResults struct {
 type Event struct {
 	ID               string `json:"id"`
 	TeamName         string `json:"team_name"`
+	EventName        string `json:"event_name,omitempty"`
 	Venue            string `json:"venue"`
 	LocalTime        string `json:"local_time"`
 	Opponent         string `json:"opponent"`

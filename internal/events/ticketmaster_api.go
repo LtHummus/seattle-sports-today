@@ -164,6 +164,9 @@ func (tm *ticketmasterFetcher) buildInternalEvent(e TicketmasterEvent, venueName
 		// not a seattle sports team, just take event name and build that event
 		return &Event{
 			ID:               e.Id,
+			EventName:        e.Name,
+			Venue:            venueName,
+			LocalTime:        eventTimeFormatted,
 			ShortDescription: fmt.Sprintf("%s is at %s", e.Name, venueName),
 			RawDescription:   fmt.Sprintf("%s is at %s. It starts at %s", e.Name, venueName, eventTimeFormatted),
 			RawTime:          eventTime.Unix(),
